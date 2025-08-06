@@ -1,3 +1,4 @@
+// company fetch
 import { createSlice } from "@reduxjs/toolkit";
 
 const companySlice = createSlice({

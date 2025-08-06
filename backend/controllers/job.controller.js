@@ -1,3 +1,4 @@
+// create,delete,get job
 import { Job } from "../models/job.model.js";
 // Delete job by id
 export const deleteJob = async (req, res) => {

@@ -1,3 +1,4 @@
+// company register and fetch
 export const deleteCompany = async (req, res) => {
   try {
     const companyId = req.params.id; // ✅ Just get the id directly

@@ -1,3 +1,4 @@
+// login logout user state
 import { createSlice } from "@reduxjs/toolkit";
 
 const authSlice = createSlice({

@@ -1,3 +1,4 @@
+// applied job and status
 import { createSlice } from "@reduxjs/toolkit";
 
 const applicationSlice = createSlice({

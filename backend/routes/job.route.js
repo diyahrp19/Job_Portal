@@ -1,3 +1,4 @@
+// job CRUD(create, read, update, delete) routes
 import express from "express";
 import isAuthenticated from "../middlewares/isAuthenticated.js";
 import { getAdminJobs, getAllJobs, getJobById, postJob, deleteJob } from "../controllers/job.controller.js";

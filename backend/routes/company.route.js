@@ -1,3 +1,4 @@
+// register company and get company 
 import express from "express";
 import isAuthenticated from "../middlewares/isAuthenticated.js";
 import {

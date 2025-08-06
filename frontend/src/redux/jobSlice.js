@@ -1,3 +1,4 @@
+// job fetching and manage
 import { createSlice } from "@reduxjs/toolkit";
 
 const jobSlice = createSlice({
