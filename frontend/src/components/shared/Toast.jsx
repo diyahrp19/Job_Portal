@@ -1,4 +1,3 @@
-/* eslint-disable react/prop-types */
 const Toast = ({ message, type = "info", onClose }) => {
   const typeClasses = {
     success: "bg-green-500 text-white",

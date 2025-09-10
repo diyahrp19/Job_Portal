@@ -1,4 +1,3 @@
-/* eslint-disable react/prop-types */
 import { useState } from "react";
 import { Search, MapPin, Briefcase, Filter, TrendingUp, X } from "lucide-react";
 import { motion } from "framer-motion";

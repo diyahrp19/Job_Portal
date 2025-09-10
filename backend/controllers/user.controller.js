@@ -1,7 +1,7 @@
 // fetch user info
 import { User } from "../models/user.model.js";
 import bcrypt from "bcryptjs";
-import jwt from "jsonwebtoken";
+import jwt from "jsonwebtoken"; // json web token
 
 export const register = async (req, res) => {
   try {
@@ -30,7 +30,7 @@ export const register = async (req, res) => {
       password: hashedPassword,
       role,
       profile: {
-        profilePhoto: null, // Will be handled by frontend fallback
+        profilePhoto: null,
       },
     });
 

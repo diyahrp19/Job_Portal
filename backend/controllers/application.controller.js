@@ -16,10 +16,21 @@ export const applyJob = async (req, res) => {
         const existingApplication = await Application.findOne({ job: jobId, applicant: userId });
 
         if (existingApplication) {
-            return res.status(400).json({
-                message: "You have already applied for this jobs",
-                success: false
-            });
+            if (existingApplication.status === "rejected") {
+                // Allow re-application by updating status to 'pending' and updating createdAt
+                existingApplication.status = "pending";
+                existingApplication.createdAt = new Date();
+                await existingApplication.save();
+                return res.status(201).json({
+                    message: "Job re-applied successfully.",
+                    success: true
+                });
+            } else {
+                return res.status(400).json({
+                    message: "You have already applied for this jobs",
+                    success: false
+                });
+            }
         }
 
         // check if the jobs exists

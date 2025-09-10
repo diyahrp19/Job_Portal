@@ -25,13 +25,13 @@ import {
 import { useNavigate } from "react-router-dom";
 
 const JobDescription = () => {
-  const { singleJob } = useSelector((store) => store.job);
+  const { singleJob, allAppliedJobs } = useSelector((store) => store.job);
   const { user } = useSelector((store) => store.auth);
-  const isIntiallyApplied =
-    singleJob?.applications?.some(
-      (application) => application.applicant === user?._id
-    ) || false;
-  const [isApplied, setIsApplied] = useState(isIntiallyApplied);
+  // Only treat as applied if not rejected
+  const alreadyApplied = allAppliedJobs?.some(
+    (app) => app?.job?._id === singleJob?._id && app?.status !== "rejected" && app?.applicant === user?._id
+  );
+  const [isApplied, setIsApplied] = useState(alreadyApplied);
   const [loading, setLoading] = useState(false);
 
   const params = useParams();
@@ -72,18 +72,18 @@ const JobDescription = () => {
         });
         if (res.data.success) {
           dispatch(setSingleJob(res.data.job));
-          setIsApplied(
-            res.data.job.applications.some(
-              (application) => application.applicant === user?._id
-            )
-          );
         }
       } catch (error) {
         console.log(error);
       }
     };
     fetchSingleJob();
-  }, [jobId, dispatch, user?._id]);
+  }, [jobId, dispatch]);
+
+  // Keep isApplied in sync with allAppliedJobs
+  useEffect(() => {
+    setIsApplied(alreadyApplied);
+  }, [alreadyApplied]);
 
   const formatDate = (dateString) => {
     const date = new Date(dateString);
@@ -266,11 +266,10 @@ const JobDescription = () => {
                 <Button
                   onClick={isApplied ? null : applyJobHandler}
                   disabled={isApplied || loading}
-                  className={`w-full py-4 text-lg font-semibold rounded-xl transition-all duration-200 ${
-                    isApplied
-                      ? "bg-green-100 text-green-800 cursor-not-allowed border-2 border-green-200"
-                      : "bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white transform hover:scale-105 shadow-lg"
-                  }`}
+                  className={`w-full py-4 text-lg font-semibold rounded-xl transition-all duration-200 ${isApplied
+                    ? "bg-green-100 text-green-800 cursor-not-allowed border-2 border-green-200"
+                    : "bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white transform hover:scale-105 shadow-lg"
+                    }`}
                 >
                   {loading ? (
                     <div className="flex items-center justify-center">

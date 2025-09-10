@@ -1,3 +1,5 @@
+// nodemon : server auto restart 
+// tailwind : remix ui(components)
 import express from "express";
 import cookieParser from "cookie-parser";
 import cors from "cors";

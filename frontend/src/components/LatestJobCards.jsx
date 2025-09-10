@@ -7,8 +7,10 @@ import { MapPin, Building2, DollarSign, Users, Clock } from "lucide-react";
 const LatestJobCards = ({ job }) => {
   const navigate = useNavigate();
   const { allAppliedJobs } = useSelector((store) => store.job);
+  const { user } = useSelector((store) => store.auth);
+  // Only treat as applied if not rejected
   const alreadyApplied = allAppliedJobs?.some(
-    (app) => app?.job?._id === job?._id
+    (app) => app?.job?._id === job?._id && app?.status !== "rejected" && app?.applicant === user?._id
   );
 
   return (

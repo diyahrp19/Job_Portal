@@ -229,11 +229,10 @@ const Signup = () => {
                 </Label>
                 <RadioGroup className="grid grid-cols-2 gap-4">
                   <div
-                    className={`relative cursor-pointer border-2 rounded-xl p-4 transition-all duration-200 ${
-                      input.role === "student"
+                    className={`relative cursor-pointer border-2 rounded-xl p-4 transition-all duration-200 ${input.role === "student"
                         ? "border-blue-500 bg-blue-50"
                         : "border-gray-200 hover:border-gray-300"
-                    }`}
+                      }`}
                   >
                     <input
                       type="radio"
@@ -245,29 +244,26 @@ const Signup = () => {
                     />
                     <div className="flex items-center space-x-3">
                       <div
-                        className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
-                          input.role === "student"
+                        className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${input.role === "student"
                             ? "border-blue-500"
                             : "border-gray-300"
-                        }`}
+                          }`}
                       >
                         {input.role === "student" && (
                           <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
                         )}
                       </div>
                       <User
-                        className={`w-5 h-5 ${
-                          input.role === "student"
+                        className={`w-5 h-5 ${input.role === "student"
                             ? "text-blue-600"
                             : "text-gray-400"
-                        }`}
+                          }`}
                       />
                       <Label
-                        className={`font-medium cursor-pointer ${
-                          input.role === "student"
+                        className={`font-medium cursor-pointer ${input.role === "student"
                             ? "text-blue-600"
                             : "text-gray-700"
-                        }`}
+                          }`}
                       >
                         Student/Job Seeker
                       </Label>
@@ -275,11 +271,10 @@ const Signup = () => {
                   </div>
 
                   <div
-                    className={`relative cursor-pointer border-2 rounded-xl p-4 transition-all duration-200 ${
-                      input.role === "recruiter"
+                    className={`relative cursor-pointer border-2 rounded-xl p-4 transition-all duration-200 ${input.role === "recruiter"
                         ? "border-blue-500 bg-blue-50"
                         : "border-gray-200 hover:border-gray-300"
-                    }`}
+                      }`}
                   >
                     <input
                       type="radio"
@@ -291,29 +286,26 @@ const Signup = () => {
                     />
                     <div className="flex items-center space-x-3">
                       <div
-                        className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
-                          input.role === "recruiter"
+                        className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${input.role === "recruiter"
                             ? "border-blue-500"
                             : "border-gray-300"
-                        }`}
+                          }`}
                       >
                         {input.role === "recruiter" && (
                           <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
                         )}
                       </div>
                       <Briefcase
-                        className={`w-5 h-5 ${
-                          input.role === "recruiter"
+                        className={`w-5 h-5 ${input.role === "recruiter"
                             ? "text-blue-600"
                             : "text-gray-400"
-                        }`}
+                          }`}
                       />
                       <Label
-                        className={`font-medium cursor-pointer ${
-                          input.role === "recruiter"
+                        className={`font-medium cursor-pointer ${input.role === "recruiter"
                             ? "text-blue-600"
                             : "text-gray-700"
-                        }`}
+                          }`}
                       >
                         Recruiter/Company
                       </Label>
@@ -322,7 +314,7 @@ const Signup = () => {
                 </RadioGroup>
               </div>
 
-              {/* Profile Photo Upload */}
+              {/* Profile Photo Upload
               <div className="mt-6">
                 <Label className="text-gray-700 font-medium mb-3 block">
                   Profile Photo (Optional)
@@ -352,7 +344,7 @@ const Signup = () => {
                   </p>
                   <p className="text-sm text-gray-500">PNG, JPG up to 5MB</p>
                 </div>
-              </div>
+              </div> */}
 
               {/* Submit Button */}
               <Button
