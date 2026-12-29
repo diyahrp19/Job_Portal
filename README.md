@@ -1,4 +1,6 @@
-# Job Portal
+# Job Portal 
+
+Live : https://job-portal-dhp.vercel.app
 
 A full-stack job portal web application that allows users to browse, apply for jobs, and for companies to post and manage job listings. The project is divided into a backend (Node.js/Express/MongoDB) and a frontend (React/Vite/Tailwind CSS).
 

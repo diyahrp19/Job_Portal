@@ -39,7 +39,11 @@ export const register = async (req, res) => {
       success: true,
     });
   } catch (error) {
-    console.log(error);
+    console.error("Registration failed:", error.message);
+    return res.status(500).json({
+      message: "Unable to create account. Please try again.",
+      success: false,
+    });
   }
 };
 export const login = async (req, res) => {
@@ -94,7 +98,7 @@ export const login = async (req, res) => {
       .status(200)
       .cookie("token", token, {
         maxAge: 1 * 24 * 60 * 60 * 1000,
-        httpsOnly: true,
+        httpOnly: true,
         sameSite: "strict",
       })
       .json({
@@ -103,7 +107,11 @@ export const login = async (req, res) => {
         success: true,
       });
   } catch (error) {
-    console.log(error);
+    console.error("Login failed:", error.message);
+    return res.status(500).json({
+      message: "Unable to sign in. Please try again.",
+      success: false,
+    });
   }
 };
 export const logout = async (req, res) => {
