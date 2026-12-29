@@ -103,8 +103,10 @@ const Signup = () => {
         toast.success(res.data.message);
       }
     } catch (error) {
-      console.log(error);
-      toast.error(error.response.data.message);
+      toast.error(
+        error.response?.data?.message ||
+          "Could not connect to the server. Please try again."
+      );
     } finally {
       dispatch(setLoading(false));
     }
